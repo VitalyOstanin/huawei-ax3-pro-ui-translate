@@ -1,0 +1,7 @@
+{
+  "name": "huawei-ax3-pro-ui-translate",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

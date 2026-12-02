@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Huawei AX3 Pro UI Translate",
+  "description": "Translates the Chinese Huawei WiFi AX3 Pro web interface into Russian.",
+  "version": "0.1.0",
+  "content_scripts": [
+    {
+      "matches": ["*://192.168.1.1/*", "*://192.168.3.1/*"],
+      "include_globs": ["*://*/html/index.html*", "*://*/small/html/*"],
+      "js": ["dictionary.js", "translate.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
