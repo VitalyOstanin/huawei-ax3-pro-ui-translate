@@ -1,27 +1,25 @@
 # Huawei AX3 Pro UI Translate
 
-English | [Русский](README.ru.md)
+Переводит часть китайского веб-интерфейса Huawei WiFi AX3 Pro (WS7206-10) на русский. Словарь включён в расширение. Новые подписи переводятся по мере их появления на странице.
 
-Translates parts of the Chinese web interface of the Huawei WiFi AX3 Pro (WS7206-10) into Russian. Translations are bundled and applied locally, including when the router adds new labels after navigation.
+## Содержание
 
-## Contents
+- [Установка](#установка)
+- [Охват перевода](#охват-перевода)
+- [Разработка](#разработка)
 
-- [Installation](#installation)
-- [Coverage](#coverage)
-- [Development](#development)
+## Установка
 
-## Installation
+1. Распакуйте ZIP релиза или используйте каталог исходников.
+2. Откройте `brave://extensions`, включите «Режим разработчика» и нажмите «Загрузить распакованное расширение».
+3. Выберите каталог с `manifest.json`. Отключите прежний переводчик роутера и обновите страницу роутера.
 
-1. Extract the release ZIP, or use the source directory for a local checkout.
-2. Open `brave://extensions`, enable **Developer mode**, and choose **Load unpacked**.
-3. Select the directory containing `manifest.json`. Disable any other router translator and reload the router page.
+## Охват перевода
 
-## Coverage
+Словарь составлен по прошивке 2.1.0.203. В нём есть подписи входа, навигации, Wi-Fi, состояния устройств, а также часть сообщений проверки полей и диагностики. Строки без перевода остаются на китайском. Расширение работает на указанных в манифесте страницах по адресам `192.168.1.1` и `192.168.3.1`.
 
-The dictionary is based on firmware 2.1.0.203. It includes login, navigation, Wi-Fi, device status, and selected validation and diagnostic messages. Unrecognized strings remain in Chinese. The extension runs on supported UI paths at `192.168.1.1` and `192.168.3.1`.
+## Разработка
 
-## Development
+Сборка не требуется. Для проверки запустите `npm test` в Node.js. Скрипт `./tools/package.sh` создаёт ZIP релиза в `dist/`. Для упаковки нужны `jq` и `zip`.
 
-There is no build step. Run `npm test` with Node.js. Run `./tools/package.sh` with `jq` and `zip` to create the release ZIP under `dist/`.
-
-[MIT license](LICENSE).
+[Лицензия MIT](LICENSE).
