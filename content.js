@@ -22,6 +22,21 @@
     if (translated !== original) element.value = translated;
   }
 
+  let natRefreshTimer;
+
+  function watchNatServiceType() {
+    clearInterval(natRefreshTimer);
+    if (location.hash !== '#/more/nat') return;
+
+    const refresh = () => {
+      const field = document.getElementById('service_type_ctrl');
+      if (field) translateNatServiceType(field);
+    };
+    refresh();
+    // Vue writes input.value directly, which does not produce a DOM mutation.
+    natRefreshTimer = setInterval(refresh, 200);
+  }
+
   function translateNode(node) {
     if (node.nodeType === Node.TEXT_NODE) {
       if (!node.parentElement || node.parentElement.closest(skipped + ', ' + userText + ', option:not([value])')) return;
@@ -36,6 +51,8 @@
   }
 
   translateNode(document.documentElement);
+  watchNatServiceType();
+  window.addEventListener('hashchange', watchNatServiceType);
   new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'attributes') {
